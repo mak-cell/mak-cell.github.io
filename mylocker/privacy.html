@@ -16,9 +16,9 @@
 </head>
 <body>
 <h1>My Locker privacy policy</h1>
-<p class="muted">Effective 6 December 2026</p>
+<p class="muted">Effective 9 December 2026</p>
 
-<p>My Locker (“the app”, package <code>com.makcell.mylocker</code>) is made by MakCell. It stores your passwords, bank accounts, cards, vehicles, policies, device logins, IDs and notes. This policy explains what happens to that information.</p>
+<p>My Locker (“the app”, package <code>com.makcell.mylocker</code>) is made by MakCell. It stores your passwords, bank accounts, cards, loans, vehicles, policies, device logins, IDs and notes, and photos and PDFs of your documents. This policy explains what happens to that information.</p>
 
 <h2>Summary</h2>
 <p>Everything you save is encrypted on your phone. We can't see it, and we don't collect, sell or share your personal information. The app has no ads, analytics or tracking, and no account with us.</p>
@@ -27,12 +27,18 @@
 <ul>
   <li>Your records are kept in one encrypted file in the app's private storage. Opening it takes your master password, your recovery key or, if you turn it on, your fingerprint.</li>
   <li>We never receive your master password or recovery key. If you lose both, nobody can recover your records, including us.</li>
+  <li>Photos and PDFs you add to a record, such as an ID, passbook, RC, policy or loan papers, are encrypted the same way, each in its own file in the app's private storage.</li>
   <li>Fingerprint checks are done by Android. The app never sees your fingerprint.</li>
   <li>Text you copy from the app goes to your phone's clipboard, and the app clears it after a short time that you can change in Settings.</li>
 </ul>
 
-<h2>Scanning cards</h2>
-<p>If you choose to scan a bank card, vehicle registration or driving licence, the app uses the camera to read the text on it. This happens on your phone. Pictures are never saved or sent anywhere, and the details go only into the record you are editing.</p>
+<h2>Photos, PDFs and scanning</h2>
+<ul>
+  <li><strong>Scanning:</strong> if you scan a bank card, vehicle registration or driving licence, the app uses the camera to read the text on it. This happens on your phone. That picture is not saved or sent anywhere, and the details go only into the record you are editing.</li>
+  <li><strong>Document photos and PDFs:</strong> if you take a photo, or pick a photo or PDF, the app encrypts it and keeps it with that record. It isn't sent anywhere, except inside backups you choose to make.</li>
+  <li>Android's photo picker and file picker give the app only the photo or PDF you pick. The app doesn't ask to read your other photos or files.</li>
+  <li><strong>Share</strong> and <strong>Save to phone</strong> hand a photo or PDF, unencrypted, to the app or place you pick, only when you tap them.</li>
+</ul>
 
 <h2>Filling passwords into other apps</h2>
 <p>This comes with My Locker Plus and is off until you turn it on. While it is on, Android shows the app the sign-in screens of other apps, and of browsers that allow it: the boxes on the screen, the app's name and the website's address. The app uses this only on your phone, to find the username and password boxes and offer your logins. It does not save or send what is on the screen.</p>
@@ -40,11 +46,12 @@
   <li>A login is filled only after you unlock the app and pick it. It goes straight into the box, not through the clipboard.</li>
   <li>If you choose <strong>Remember</strong>, the app's name is saved inside your encrypted locker, so the login is offered first next time.</li>
   <li>To show the name of the app you are filling into, the app looks it up on your phone.</li>
+  <li>When you sign in to another app, Android may ask whether to save that login to My Locker. Only if you tap Save does Android give the app what you typed: the username, the password, the app's name and the website's address. The app holds them in memory until you unlock it and save them into your encrypted locker. If you don't, they are dropped.</li>
   <li>You can turn filling off in the app's Settings or in your phone's settings.</li>
 </ul>
 
 <h2>Backups you choose to make</h2>
-<p>Backups are optional and off until you use them.</p>
+<p>Backups are optional and off until you use them. A backup holds your records with their photos and PDFs, all encrypted.</p>
 <ul>
   <li><strong>Save backup file</strong> writes the encrypted file to a place you pick.</li>
   <li><strong>Google Drive backup</strong> saves the encrypted file to a “My Locker” folder in your own Google Drive. The app asks Google only for access to files it created itself. It can't see your other Drive files. The access is used on your phone to save, list, restore and delete these backups, and nothing is sent to us.</li>
@@ -61,7 +68,7 @@
 <h2>Permissions</h2>
 <ul>
   <li><strong>Internet:</strong> for Google Drive backup. <strong>Check for updates</strong> asks Google Play on your phone.</li>
-  <li><strong>Camera:</strong> only while you scan a card.</li>
+  <li><strong>Camera:</strong> only while you take a photo of a document or scan a card.</li>
   <li><strong>Fingerprint:</strong> to unlock the app, if you turn it on.</li>
   <li><strong>Foreground service:</strong> to clear copied text on time while you use another app.</li>
   <li><strong>Autofill service:</strong> to offer your logins on sign-in screens in other apps, if you turn it on.</li>
