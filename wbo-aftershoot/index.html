@@ -121,6 +121,7 @@
   .dlbox li::before { content: "✓"; color: var(--green); margin-right: 8px; font-weight: 700; }
   ol.install { margin: 0; padding-left: 20px; display: grid; gap: 12px; color: var(--dim); }
   ol.install b { color: var(--text); }
+  .dlbox .new { margin: 18px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(18, 168, 58, .1); border: 1px solid rgba(18, 168, 58, .35); font-size: 14px; color: #cfeed8; }
   .note { margin-top: 18px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(231, 199, 122, .35); background: rgba(231, 199, 122, .06); font-size: 14px; color: #e9dcc0; }
   .copy { display: flex; gap: 8px; margin-top: 10px; }
   .copy input { flex: 1; min-width: 0; background: #0d0f14; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 10px; font: 13px ui-monospace, Consolas, monospace; }
@@ -173,7 +174,7 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="eyebrow"><i></i> Version 1.0.0 · Windows</span>
+    <span class="eyebrow"><i></i> Version 1.1.0 · Windows</span>
     <h1>Cull a whole wedding <span>in minutes.</span></h1>
     <p class="lead">WBO:Cull picks your best shots, evens out colour and retouches faces across the whole shoot. It runs on your own PC, so your clients' photos never leave it.</p>
     <div class="cta">
@@ -183,7 +184,7 @@
       </a>
       <a class="btn ghost" href="#features">See what it does</a>
     </div>
-    <p class="meta">No cloud uploads · Windows 10/11 · 140 MB</p>
+    <p class="meta">No cloud uploads · Windows 10/11 · 141 MB</p>
 
     <div class="shot reveal" role="img" aria-label="Illustration of the WBO:Cull photo grid with Keep, Maybe and Reject badges">
       <div class="bar"><img src="img/wbo-mark.png" alt=""><span>WBO<b>:Cull</b></span><span style="color:#888">designed by WeddingBellOdisha</span><span class="pill">Export…</span></div>
@@ -209,7 +210,7 @@
       <div class="card reveal"><div class="ic">🎨</div><h3>Auto colour &amp; presets</h3><p>Even exposure and white balance across the set, Lightroom-style sliders, built-in looks and your own presets, applied to one photo, a selection or the whole shoot.</p></div>
       <div class="card reveal"><div class="ic">✨</div><h3>Face retouching</h3><p>Skin smoothing that keeps texture, blemish removal, softer under-eyes and brighter eyes and teeth, from Natural to Strong.</p></div>
       <div class="card reveal"><div class="ic">⤓</div><h3>Lightroom friendly</h3><p>Export your looks as Lightroom presets (.xmp) or bring your Lightroom presets in. Full-resolution JPEG export keeps camera details.</p></div>
-      <div class="card reveal"><div class="ic">🔒</div><h3>Private &amp; offline</h3><p>Every step runs on your computer. No uploads, no account. The app checks for updates and installs them for you.</p></div>
+      <div class="card reveal"><div class="ic">🔒</div><h3>Private, offline, never waiting</h3><p>Every step runs on your computer. No uploads, no account. Exports run in the background while you cull the next shoot, and the app updates itself.</p></div>
     </div>
   </div>
 </section>
@@ -230,14 +231,15 @@
     <h2 class="reveal">Download WBO:Cull</h2>
     <div class="dl">
       <div class="dlbox reveal">
-        <div class="ver"><img src="img/wbo-logo.webp" alt="WeddingBellOdisha"><div><b>WBO:Cull 1.0.0</b><small>Windows 10 / 11 (64-bit) · 140 MB zip</small></div></div>
+        <div class="ver"><img src="img/wbo-logo.webp" alt="WeddingBellOdisha"><div><b>WBO:Cull 1.1.0</b><small>Windows 10 / 11 (64-bit) · 141 MB zip</small></div></div>
         <div class="cta" style="justify-content:flex-start;margin-top:0">
-          <a class="btn primary" id="dlBtn" href="https://drive.usercontent.google.com/download?id=1CCcKpXeP8355dFwwDvPmi1c7poCAEtbc&amp;export=download&amp;confirm=t">
+          <a class="btn primary" id="dlBtn" href="https://drive.usercontent.google.com/download?id=10UuXjWSELvuZ-olWC8nrequX4sBQFUFL&amp;export=download&amp;confirm=t">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-            Download WBO-Cull-1.0.0.zip
+            Download WBO-Cull-1.1.0.zip
           </a>
-          <a class="btn ghost" href="https://drive.google.com/file/d/1CCcKpXeP8355dFwwDvPmi1c7poCAEtbc/view?usp=sharing" target="_blank" rel="noopener">Open on Google Drive</a>
+          <a class="btn ghost" href="https://drive.google.com/file/d/10UuXjWSELvuZ-olWC8nrequX4sBQFUFL/view?usp=sharing" target="_blank" rel="noopener">Open on Google Drive</a>
         </div>
+        <p class="new"><b>New in 1.1:</b> camera RAW files, export a single photo, and exports that run in the background while you work on other shoots.</p>
         <ul>
           <li>No installer and no Python needed</li>
           <li>Opens in its own window; uses Microsoft Edge, which Windows already has</li>
@@ -251,8 +253,8 @@
           <li><b>Open a shoot</b> folder of JPEGs. The first analysis of a shoot takes about a minute per 500 photos.</li>
         </ol>
         <div class="note">
-          <b>Turn on automatic updates (version 1.0.0 only):</b> in the app click <b>⟳</b> → <i>Update link (Google Drive)</i>, paste this link and press Save. Later versions already include it.
-          <div class="copy"><input id="updLink" readonly value="https://drive.google.com/file/d/18AbWrtNJUwrEHPELDyWvSammlDeLeVS-/view?usp=sharing"><button class="btn ghost sm" id="copyBtn" type="button">Copy</button></div>
+          <b>Already using 1.0.0?</b> Click <b>⟳</b> in the app and update. If it says no update link is set, open <i>Update link</i>, paste this link and press Save. Version 1.1 and later check automatically.
+          <div class="copy"><input id="updLink" readonly value="https://mak-cell.github.io/wbo-aftershoot/latest.json"><button class="btn ghost sm" id="copyBtn" type="button">Copy</button></div>
         </div>
       </div>
     </div>
@@ -264,7 +266,7 @@
     <h2 class="reveal">Questions</h2>
     <div class="faq">
       <details class="reveal"><summary>Are my photos uploaded anywhere?</summary><p>No. The AI models are inside the app and everything runs on your computer. The only internet use is the update check, which downloads a small version file.</p></details>
-      <details class="reveal"><summary>Which files does it work with?</summary><p>JPEG and PNG today. RAW files (NEF, CR3, ARW) are planned; until then, cull the camera JPEGs or export JPEGs first.</p></details>
+      <details class="reveal"><summary>Which files does it work with?</summary><p>JPEG, PNG, TIFF and camera RAW: NEF, CR2, CR3, ARW, RAF, DNG, ORF, RW2 and more. RAW files are culled from the camera's built-in preview, so they're fast, and exported from the full RAW, matched to your camera's colours. A RAW and a JPEG with the same name count as one photo.</p></details>
       <details class="reveal"><summary>Does it change my original photos?</summary><p>Never. Decisions and edits are saved separately, and Export writes new JPEGs to a folder you choose.</p></details>
       <details class="reveal"><summary>Can I use my Lightroom presets?</summary><p>Yes. Import Lightroom .xmp presets in the Presets window. Exposure, contrast, highlights, shadows, vibrance, saturation, temperature and tint carry over; settings Lightroom has that WBO:Cull doesn't (tone curve, HSL, grain) are skipped and listed.</p></details>
       <details class="reveal"><summary>Is there a Mac version?</summary><p>Not yet. WBO:Cull is Windows only for now.</p></details>
