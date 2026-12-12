@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WBO:Cull · AI culling, editing &amp; retouching for wedding photographers</title>
+<meta name="description" content="WBO:Cull picks your best shots, fixes colour and retouches faces for a whole wedding in minutes, on your own Windows PC. Designed by WeddingBellOdisha.">
+<meta property="og:title" content="WBO:Cull · designed by WeddingBellOdisha">
+<meta property="og:description" content="AI culling, auto colour and face retouching for wedding photographers. Runs offline on Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mak-cell.github.io/wbo-aftershoot/">
+<meta property="og:image" content="https://mak-cell.github.io/wbo-aftershoot/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+  :root {
+    --bg: #0b0c0f; --bg-2: #12141a; --card: #161921; --line: #262a35;
+    --text: #eef0f4; --dim: #9aa1ad; --blue: #0a7bf7; --green: #12a83a; --gold: #e7c77a;
+    --keep: #3fb27f; --maybe: #e0b03a; --reject: #e0564d;
+    --font: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, Roboto, Arial, sans-serif;
+    --r: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgba(11, 12, 15, .78); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 22px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; }
+  .brand img { height: 32px; }
+  .brand b { color: var(--blue); font-weight: 700; }
+  nav .links { margin-left: auto; display: flex; gap: 22px; align-items: center; font-size: 14px; color: var(--dim); }
+  nav .links a { text-decoration: none; transition: color .15s; }
+  nav .links a:hover { color: var(--text); }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; padding: 13px 22px; font-weight: 650; text-decoration: none;
+    border: 1px solid transparent; transition: transform .12s, box-shadow .2s, background .2s; cursor: pointer; font-size: 16px; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--green); color: #fff; box-shadow: 0 10px 30px rgba(18, 168, 58, .3); }
+  .btn.primary:hover { background: #15bd42; box-shadow: 0 14px 38px rgba(18, 168, 58, .42); }
+  .btn.ghost { border-color: var(--line); color: var(--text); background: rgba(255, 255, 255, .03); }
+  .btn.ghost:hover { border-color: #3a4050; background: rgba(255, 255, 255, .06); }
+  .btn.sm { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 84px 0 40px; text-align: center; }
+  .hero::before { content: ""; position: absolute; inset: -40% -10% auto; height: 620px; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(10, 123, 247, .22), transparent 70%), radial-gradient(closest-side at 70% 60%, rgba(18, 168, 58, .14), transparent 70%); }
+  .hero > .wrap { position: relative; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+    font-size: 13px; color: var(--dim); background: rgba(255, 255, 255, .03); }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(18, 168, 58, .18); }
+  h1 { font-size: clamp(2.4rem, 1.4rem + 4.6vw, 4.6rem); line-height: 1.04; letter-spacing: -.025em; margin: 22px auto 18px; max-width: 14ch; }
+  h1 span { background: linear-gradient(90deg, var(--blue), #44a3ff 45%, var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--dim); font-size: clamp(1.05rem, .98rem + .4vw, 1.25rem); max-width: 60ch; margin: 0 auto; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+  .meta { margin-top: 14px; font-size: 13px; color: var(--dim); }
+
+  /* app mockup (illustration, no client photos) */
+  .shot { margin: 56px auto 0; max-width: 980px; border: 1px solid var(--line); border-radius: 16px; background: #161616; overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .02) inset; text-align: left; }
+  .shot .bar { display: flex; gap: 10px; align-items: center; padding: 10px 14px; background: #1f1f1f; border-bottom: 1px solid #2e2e2e; font-size: 13px; }
+  .shot .bar img { height: 20px; }
+  .shot .bar b { color: var(--blue); }
+  .shot .bar .pill { margin-left: auto; background: var(--blue); color: #fff; border-radius: 6px; padding: 3px 10px; font-size: 12px; }
+  .shot .chips { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #2e2e2e; flex-wrap: wrap; }
+  .shot .chips span { font-size: 11px; padding: 2px 10px; border-radius: 12px; background: #2a2a2a; color: #bbb; }
+  .shot .chips span.on { background: #3a3a3a; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 14px; }
+  .tile { position: relative; aspect-ratio: 3 / 2; border-radius: 6px; border: 2px solid transparent; overflow: hidden; }
+  .tile.k { border-color: var(--keep); }
+  .tile.r { opacity: .5; }
+  .tile em { position: absolute; top: 5px; left: 5px; font-style: normal; font-size: 9px; font-weight: 700; color: #111; padding: 0 6px; border-radius: 8px; }
+  .tile.k em { background: var(--keep); } .tile.m em { background: var(--maybe); } .tile.r em { background: var(--reject); }
+  .tile s { position: absolute; top: 5px; right: 5px; text-decoration: none; font-size: 9px; background: rgba(0, 0, 0, .6); color: #eee; padding: 0 5px; border-radius: 8px; }
+  .t1 { background: linear-gradient(135deg, #6b2c3a, #d08b5b 60%, #f2c38a); } .t2 { background: linear-gradient(160deg, #2d4a32, #7fa86b 55%, #e8d9a8); }
+  .t3 { background: linear-gradient(120deg, #4a1d2e, #b0425e 50%, #f19b7b); } .t4 { background: linear-gradient(150deg, #1d2a44, #4e6e9e 50%, #d9b48a); }
+  .t5 { background: linear-gradient(140deg, #3b2a18, #c28a3c 55%, #f6dc9a); } .t6 { background: linear-gradient(130deg, #33152a, #8e3b6a 50%, #e9a7b8); }
+  .t7 { background: linear-gradient(165deg, #1f3328, #5b8c5a 50%, #f0e2b6); } .t8 { background: linear-gradient(125deg, #422018, #c4553a 55%, #f5b77a); }
+  .t9 { background: linear-gradient(145deg, #2a2340, #6d5aa8 50%, #e6c3a1); } .t10 { background: linear-gradient(135deg, #3d1414, #a33b2f 50%, #f0c27a); }
+  .tile::after { content: ""; position: absolute; left: 50%; bottom: -12%; width: 34%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50% 50% 0 0;
+    background: rgba(0, 0, 0, .28); box-shadow: -60% 10% 0 -8% rgba(0, 0, 0, .2); }
+  .caption { text-align: center; color: var(--dim); font-size: 13px; margin-top: 12px; }
+
+  /* sections */
+  section { padding: 88px 0; }
+  section.alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+  h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); letter-spacing: -.02em; line-height: 1.15; }
+  .sub { color: var(--dim); margin-top: 10px; max-width: 62ch; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; transition: transform .2s, border-color .2s; }
+  .card:hover { transform: translateY(-3px); border-color: #353b4a; }
+  .card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; margin-bottom: 14px;
+    background: linear-gradient(135deg, rgba(10, 123, 247, .22), rgba(18, 168, 58, .18)); border: 1px solid rgba(255, 255, 255, .06); }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card p { color: var(--dim); font-size: 15px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; counter-reset: s; }
+  .step { position: relative; padding: 24px 24px 24px 72px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; left: 22px; top: 22px; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; background: var(--blue); color: #fff; }
+  .step h3 { font-size: 17px; margin-bottom: 4px; }
+  .step p { color: var(--dim); font-size: 15px; }
+
+  /* download */
+  .dl { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; margin-top: 36px; }
+  .dlbox { background: linear-gradient(160deg, #141a26, #12161d); border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
+  .dlbox .ver { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; }
+  .dlbox .ver img { height: 54px; }
+  .dlbox .ver b { font-size: 20px; } .dlbox .ver small { display: block; color: var(--dim); }
+  .dlbox ul { list-style: none; margin: 22px 0 0; display: grid; gap: 8px; color: var(--dim); font-size: 14px; }
+  .dlbox li::before { content: "✓"; color: var(--green); margin-right: 8px; font-weight: 700; }
+  ol.install { margin: 0; padding-left: 20px; display: grid; gap: 12px; color: var(--dim); }
+  ol.install b { color: var(--text); }
+  .note { margin-top: 18px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(231, 199, 122, .35); background: rgba(231, 199, 122, .06); font-size: 14px; color: #e9dcc0; }
+  .copy { display: flex; gap: 8px; margin-top: 10px; }
+  .copy input { flex: 1; min-width: 0; background: #0d0f14; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 10px; font: 13px ui-monospace, Consolas, monospace; }
+
+  /* faq */
+  .faq { margin-top: 32px; display: grid; gap: 10px; max-width: 820px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  details[open] { border-color: #353b4a; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::after { content: "+"; color: var(--dim); font-size: 20px; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--dim); margin-top: 10px; font-size: 15px; }
+
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  footer img { height: 40px; }
+  footer .right { margin-left: auto; display: flex; gap: 18px; }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 900px) {
+    .features, .steps { grid-template-columns: 1fr 1fr; }
+    .dl { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(4, 1fr); } .grid .tile:nth-child(n+9) { display: none; }
+  }
+  @media (max-width: 600px) {
+    nav .links a:not(.btn) { display: none; }
+    .features, .steps { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(3, 1fr); } .grid .tile:nth-child(n+7) { display: none; }
+    section { padding: 64px 0; } .hero { padding-top: 56px; }
+    footer .right { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/wbo-mark.png" alt=""><span>WBO<b>:Cull</b></span></a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn primary sm" href="#download">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><i></i> Version 1.0.0 · Windows</span>
+    <h1>Cull a whole wedding <span>in minutes.</span></h1>
+    <p class="lead">WBO:Cull picks your best shots, evens out colour and retouches faces across the whole shoot. It runs on your own PC, so your clients' photos never leave it.</p>
+    <div class="cta">
+      <a class="btn primary" href="#download">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z"/></svg>
+        Download for Windows
+      </a>
+      <a class="btn ghost" href="#features">See what it does</a>
+    </div>
+    <p class="meta">No cloud uploads · Windows 10/11 · 140 MB</p>
+
+    <div class="shot reveal" role="img" aria-label="Illustration of the WBO:Cull photo grid with Keep, Maybe and Reject badges">
+      <div class="bar"><img src="img/wbo-mark.png" alt=""><span>WBO<b>:Cull</b></span><span style="color:#888">designed by WeddingBellOdisha</span><span class="pill">Export…</span></div>
+      <div class="chips"><span class="on">All 441</span><span>Keep 186</span><span>Maybe 117</span><span>Reject 138</span><span>Smiling 85</span><span>Eyes closed 4</span><span>Duplicates 236</span></div>
+      <div class="grid">
+        <div class="tile t1 k"><em>keep</em><s>92</s></div><div class="tile t2 m"><em>maybe</em><s>84</s></div><div class="tile t3 k"><em>keep</em><s>95</s></div>
+        <div class="tile t4 r"><em>reject</em><s>41</s></div><div class="tile t5 k"><em>keep</em><s>88</s></div><div class="tile t6 k"><em>keep</em><s>90</s></div>
+        <div class="tile t7 r"><em>reject</em><s>57</s></div><div class="tile t8 m"><em>maybe</em><s>81</s></div><div class="tile t9 k"><em>keep</em><s>93</s></div>
+        <div class="tile t10 r"><em>reject</em><s>38</s></div>
+      </div>
+    </div>
+    <p class="caption">Every photo gets a score and a Keep / Maybe / Reject decision. You can always change it.</p>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="reveal">Everything after the shoot, in one app</h2>
+    <p class="sub reveal">Built for Indian weddings and engagements: busy ceremonies, group photos, posed couple portraits.</p>
+    <div class="features">
+      <div class="card reveal"><div class="ic">🎯</div><h3>AI culling</h3><p>Scores focus on the faces, flags blurry and badly exposed frames, and groups shots of the same moment. The best one in each group is marked Keep.</p></div>
+      <div class="card reveal"><div class="ic">😊</div><h3>Smiles &amp; closed eyes</h3><p>Finds blinks without flagging the bride's downward glance, and picks the frame where most people are smiling and facing the camera.</p></div>
+      <div class="card reveal"><div class="ic">🎨</div><h3>Auto colour &amp; presets</h3><p>Even exposure and white balance across the set, Lightroom-style sliders, built-in looks and your own presets, applied to one photo, a selection or the whole shoot.</p></div>
+      <div class="card reveal"><div class="ic">✨</div><h3>Face retouching</h3><p>Skin smoothing that keeps texture, blemish removal, softer under-eyes and brighter eyes and teeth, from Natural to Strong.</p></div>
+      <div class="card reveal"><div class="ic">⤓</div><h3>Lightroom friendly</h3><p>Export your looks as Lightroom presets (.xmp) or bring your Lightroom presets in. Full-resolution JPEG export keeps camera details.</p></div>
+      <div class="card reveal"><div class="ic">🔒</div><h3>Private &amp; offline</h3><p>Every step runs on your computer. No uploads, no account. The app checks for updates and installs them for you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <h2 class="reveal">Three steps from card to client</h2>
+    <div class="steps">
+      <div class="step reveal"><h3>Open the shoot</h3><p>WBO:Cull finds your shoot folders and memory cards. Pick one and it analyses about 10 photos a second.</p></div>
+      <div class="step reveal"><h3>Review the picks</h3><p>Filter Keep, Maybe, Smiling or Eyes closed. Tag with P / U / X, compare similar shots and tweak the look.</p></div>
+      <div class="step reveal"><h3>Export</h3><p>Name the folder and files, sort into Keep/Maybe or scene folders, and choose full size or web size.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2 class="reveal">Download WBO:Cull</h2>
+    <div class="dl">
+      <div class="dlbox reveal">
+        <div class="ver"><img src="img/wbo-logo.webp" alt="WeddingBellOdisha"><div><b>WBO:Cull 1.0.0</b><small>Windows 10 / 11 (64-bit) · 140 MB zip</small></div></div>
+        <div class="cta" style="justify-content:flex-start;margin-top:0">
+          <a class="btn primary" id="dlBtn" href="https://drive.usercontent.google.com/download?id=1CCcKpXeP8355dFwwDvPmi1c7poCAEtbc&amp;export=download&amp;confirm=t">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+            Download WBO-Cull-1.0.0.zip
+          </a>
+          <a class="btn ghost" href="https://drive.google.com/file/d/1CCcKpXeP8355dFwwDvPmi1c7poCAEtbc/view?usp=sharing" target="_blank" rel="noopener">Open on Google Drive</a>
+        </div>
+        <ul>
+          <li>No installer and no Python needed</li>
+          <li>Opens in its own window; uses Microsoft Edge, which Windows already has</li>
+          <li>Your projects and presets are kept through updates</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <ol class="install">
+          <li><b>Unzip</b> the download, for example to <code>Documents\WBO Cull</code>.</li>
+          <li><b>Double-click</b> <code>WBO Cull.exe</code>. If Windows shows “Windows protected your PC”, click <b>More info → Run anyway</b>. It shows this because the app is new and not yet signed.</li>
+          <li><b>Open a shoot</b> folder of JPEGs. The first analysis of a shoot takes about a minute per 500 photos.</li>
+        </ol>
+        <div class="note">
+          <b>Turn on automatic updates (version 1.0.0 only):</b> in the app click <b>⟳</b> → <i>Update link (Google Drive)</i>, paste this link and press Save. Later versions already include it.
+          <div class="copy"><input id="updLink" readonly value="https://drive.google.com/file/d/18AbWrtNJUwrEHPELDyWvSammlDeLeVS-/view?usp=sharing"><button class="btn ghost sm" id="copyBtn" type="button">Copy</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <h2 class="reveal">Questions</h2>
+    <div class="faq">
+      <details class="reveal"><summary>Are my photos uploaded anywhere?</summary><p>No. The AI models are inside the app and everything runs on your computer. The only internet use is the update check, which downloads a small version file.</p></details>
+      <details class="reveal"><summary>Which files does it work with?</summary><p>JPEG and PNG today. RAW files (NEF, CR3, ARW) are planned; until then, cull the camera JPEGs or export JPEGs first.</p></details>
+      <details class="reveal"><summary>Does it change my original photos?</summary><p>Never. Decisions and edits are saved separately, and Export writes new JPEGs to a folder you choose.</p></details>
+      <details class="reveal"><summary>Can I use my Lightroom presets?</summary><p>Yes. Import Lightroom .xmp presets in the Presets window. Exposure, contrast, highlights, shadows, vibrance, saturation, temperature and tint carry over; settings Lightroom has that WBO:Cull doesn't (tone curve, HSL, grain) are skipped and listed.</p></details>
+      <details class="reveal"><summary>Is there a Mac version?</summary><p>Not yet. WBO:Cull is Windows only for now.</p></details>
+      <details class="reveal"><summary>How do I update?</summary><p>Click ⟳ in the app. When a new version is out you'll see a green dot. Press Download, then Restart &amp; install. Your projects, presets and settings stay.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/wbo-logo.webp" alt="WeddingBellOdisha">
+    <div>WBO:Cull · software designed by <a href="https://weddingbellodisha.in" target="_blank" rel="noopener">WeddingBellOdisha</a><br>© 2026 WeddingBellOdisha</div>
+    <div class="right"><a href="#download">Download</a><a href="https://weddingbellodisha.in" target="_blank" rel="noopener">weddingbellodisha.in</a></div>
+  </div>
+</footer>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // copy update link
+  document.getElementById("copyBtn").addEventListener("click", async (e) => {
+    const v = document.getElementById("updLink").value;
+    try { await navigator.clipboard.writeText(v); } catch (_) { document.getElementById("updLink").select(); document.execCommand("copy"); }
+    e.target.textContent = "Copied ✓"; setTimeout(() => (e.target.textContent = "Copy"), 1800);
+  });
+</script>
+</body>
+</html>
