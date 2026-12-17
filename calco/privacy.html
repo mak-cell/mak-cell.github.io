@@ -16,37 +16,51 @@
 </head>
 <body>
 <h1>Calco privacy policy</h1>
-<p class="muted">Effective 28 November 2026 (first published 31 October 2026)</p>
-
+<p class="muted">Effective 18 December 2026 (first published 31 October 2026)</p>
 <p>Calco (“the app”, package <code>com.makcell.calcopia</code>) is a calculator, unit and currency converter, and set of everyday tools. This policy explains what happens to your information when you use it.</p>
-
 <h2>Summary</h2>
-<p>Calco doesn't collect, store on a server, sell or share your personal information. It has no accounts and no analytics or tracking.</p>
-
+<p>Calco doesn't collect, store on a server, sell or share your personal information. It has no accounts of its own and no analytics or tracking. If you turn on Google Drive backup, your backup goes to your own Google Drive, never to us.</p>
 <h2>Information stored on your device</h2>
-<p>To work properly, the app saves the following <strong>only on your device</strong>:</p>
+<p>To work properly, the app saves the following <strong>on your device</strong>:</p>
 <ul>
   <li>Your calculation history, your notes and the values you enter into tools</li>
   <li>Items you delete from history or notes, kept in a Bin on your device for 30 days so you can restore them (you can empty the Bin at any time)</li>
-  <li>Favorite tools and app settings (theme, color, language, number format)</li>
-  <li>If you use <strong>Back up</strong>, the app writes your history, notes and favorite tools into a file and hands it to Android's share sheet; you choose where it goes (for example Google Drive, Files, or a chat with yourself). <strong>Restore</strong> reads only the file you pick.</li>
+  <li>Favorite tools and app settings (theme, color, language, number format, gold alert choices)</li>
+  <li>Whether you bought Calco Pro, so it works offline</li>
   <li>The last downloaded currency exchange rates and gold, silver and platinum prices, so they still show offline</li>
+  <li>If you connect Google Drive backup: the email address of the Google account you chose, shown on the Backup page, and when the last backup was made</li>
 </ul>
-<p>This information never leaves your device unless you choose to share it (for example, sharing a note). You can delete your history and notes at any time in the app; deleted items wait in the Bin for 30 days unless you empty it sooner, and uninstalling the app removes all of it.</p>
-
+<p>This information stays on your device unless you choose to share it (for example, sharing a note or saving a backup file) or turn on Google Drive backup. You can delete your history and notes at any time in the app; deleted items wait in the Bin for 30 days unless you empty it sooner, and uninstalling the app removes all of it from your device.</p>
+<h2>Backups</h2>
+<p><strong>Save backup file</strong> writes your history, notes and favorite tools into a file and hands it to Android's share sheet; you choose where it goes (for example Files, Google Drive or a chat with yourself). <strong>Restore</strong> reads only the backup you pick and adds it to what is on your device.</p>
+<p><strong>Google Drive backup</strong> is optional and off until you connect it in Settings → Backup. Google's own screen then asks which Google account to use and whether Calco may use Google Drive. Calco asks only for access to the files it creates itself (the <code>drive.file</code> permission): it keeps its backups in a “Calco” folder in your Drive and can't see or change any of your other Drive files.</p>
+<ul>
+  <li>Once connected, Calco saves a backup of your history, notes and favorite tools a few seconds after you change something and when you leave the app, and keeps the last 5 backups from each phone.</li>
+  <li>Backups go straight from your device to your Google Drive, where Google stores them under its own terms and <a href="https://policies.google.com/privacy">privacy policy</a>. They are not sent to us; we have no server.</li>
+  <li>You can turn off automatic backups or disconnect Google Drive at any time in Settings → Backup. To delete the backups, remove the Calco folder from your Google Drive. To take back Calco's access, open your Google Account's <a href="https://myaccount.google.com/connections">third-party connections</a>.</li>
+</ul>
 <h2>Internet use</h2>
-<p>The app makes these network requests, and only when you use the feature that needs them:</p>
+<p>The app makes these network requests:</p>
 <ul>
   <li>Public currency exchange rates from ExchangeRate-API (<a href="https://www.exchangerate-api.com/terms">open.er-api.com</a>), for the currency converter and the gold, silver and platinum rates (to show prices in rupees).</li>
-  <li>Public gold, silver and platinum prices from <a href="https://gold-api.com">gold-api.com</a>, for the Gold &amp; Silver Rates tool.</li>
-  <li>Update checks through Google Play, when you open the app or tap "Check for updates" in Settings.</li>
-  <li>Google Play's in-app rating card, which Google Play may show after you have used the app for a while. Your rating goes to Google Play, not to us.</li>
+  <li>Public gold, silver and platinum prices from <a href="https://gold-api.com">gold-api.com</a>, for the Gold &amp; Silver Rates tool and the gold rate home-screen widget, if you add it.</li>
+  <li>Gold alerts and the gold rate in the notification bar, only if you turn them on: Android then fetches the same public gold price and exchange rate in the background, about every 30 minutes (rate in the notification bar) or every hour (alerts only), even when Calco is closed. Turn them off at any time in Gold &amp; Silver Rates.</li>
+  <li>Google Drive, only if you connect Google Drive backup (see Backups).</li>
+  <li>Google Play, for update checks when you open the app or tap “Check for updates”, for its in-app rating card, which it may show after you have used the app for a while (your rating goes to Google Play, not to us), and for Calco Pro.</li>
 </ul>
-<p>These requests contain no personal information. Like any web request, they reveal your device's IP address to the service, which handles it under its own terms and privacy policy.</p>
-
+<p>The price and update requests contain no personal information. Like any web request, they reveal your device's IP address to the service, which handles it under its own terms and privacy policy.</p>
+<h2>Calco Pro purchases</h2>
+<p>Calco Pro (unlimited notes after the first five) is a one-time purchase made through Google Play. Google Play handles the payment and your payment details (card, UPI or other method); we never receive them. Calco only asks Google Play whether your Google account owns Calco Pro.</p>
+<h2>Scanning a list</h2>
+<p>“Scan a list” opens your camera app or lets you pick a photo. The photo is read on your device by Google's on-device text recognition (ML Kit, provided through Google Play services), is not sent anywhere by Calco, and is deleted once it has been read.</p>
 <h2>Permissions</h2>
-<p>Calco only uses the Internet permission, for the requests described above. It doesn't access your contacts, location, camera, microphone or accounts, and it opens no files except a backup file you pick to restore.</p>
-
+<ul>
+  <li><strong>Internet</strong>, for the requests described above.</li>
+  <li><strong>Notifications</strong> (Android 13 and later), asked only when you turn on gold alerts or the gold rate in the notification bar.</li>
+  <li><strong>Run at startup</strong>, so gold alerts and the gold rate in the notification bar keep working after your phone restarts.</li>
+  <li><strong>Google Play billing</strong>, for Calco Pro.</li>
+</ul>
+<p>Calco doesn't access your contacts, location or microphone, and doesn't read the accounts on your phone (for Google Drive backup, Google's own screen lets you choose an account). It doesn't use the camera itself, and opens no files except a photo or backup file you pick.</p>
 <h2>Health and date tools</h2>
 <p>Values you enter in health tools (such as BMI, body fat, ovulation or due-date calculators) are processed on your device and are not sent anywhere. Results are estimates for general information and are not medical advice.</p>
 
