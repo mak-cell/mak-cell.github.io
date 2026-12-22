@@ -1,0 +1,790 @@
+{
+ "version": 1,
+ "updated": "2026-12-21",
+ "operators": [
+  {
+   "id": "jio",
+   "name": "Jio",
+   "region": "All India",
+   "plansUrl": "https://www.jio.com/selfcare/plans/mobility/prepaid-plans-home/",
+   "plans": [
+    {
+     "price": 239,
+     "days": 22,
+     "gbPerDay": 1.5
+    },
+    {
+     "price": 299,
+     "days": 28,
+     "gbPerDay": 1.5
+    },
+    {
+     "price": 319,
+     "days": 30,
+     "gbPerDay": 1.5
+    },
+    {
+     "price": 329,
+     "days": 28,
+     "gbPerDay": 1.5,
+     "extras": [
+      "JioSaavn Pro"
+     ]
+    },
+    {
+     "price": 349,
+     "days": 28,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 399,
+     "days": 28,
+     "unlimited": true
+    },
+    {
+     "price": 445,
+     "days": 28,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "10 OTTs"
+     ]
+    },
+    {
+     "price": 448,
+     "days": 84,
+     "voiceOnly": true
+    },
+    {
+     "price": 449,
+     "days": 28,
+     "gbPerDay": 3.0,
+     "unlimited5g": true
+    },
+    {
+     "price": 450,
+     "days": 36,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 459,
+     "days": 28,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "+5 GB"
+     ]
+    },
+    {
+     "price": 495,
+     "days": 28,
+     "gbPerDay": 1.5,
+     "extras": [
+      "+5 GB"
+     ]
+    },
+    {
+     "price": 500,
+     "days": 28,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "12 OTTs"
+     ]
+    },
+    {
+     "price": 545,
+     "days": 28,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "+5 GB"
+     ]
+    },
+    {
+     "price": 579,
+     "days": 56,
+     "gbPerDay": 1.5
+    },
+    {
+     "price": 629,
+     "days": 56,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 666,
+     "days": 70,
+     "gbPerDay": 1.5
+    },
+    {
+     "price": 719,
+     "days": 70,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 749,
+     "days": 72,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar",
+      "+20 GB"
+     ]
+    },
+    {
+     "price": 859,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 889,
+     "days": 84,
+     "gbPerDay": 1.5,
+     "extras": [
+      "JioSaavn Pro"
+     ]
+    },
+    {
+     "price": 899,
+     "days": 90,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar",
+      "+20 GB"
+     ]
+    },
+    {
+     "price": 949,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 999,
+     "days": 98,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 1028,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "Swiggy One"
+     ]
+    },
+    {
+     "price": 1029,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "Amazon Prime"
+     ]
+    },
+    {
+     "price": 1049,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "SonyLIV, ZEE5"
+     ]
+    },
+    {
+     "price": 1199,
+     "days": 84,
+     "gbPerDay": 3.0,
+     "unlimited5g": true
+    },
+    {
+     "price": 1299,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "Netflix"
+     ]
+    },
+    {
+     "price": 1748,
+     "days": 336,
+     "voiceOnly": true
+    },
+    {
+     "price": 1799,
+     "days": 84,
+     "gbPerDay": 3.0,
+     "unlimited5g": true,
+     "extras": [
+      "Netflix"
+     ]
+    },
+    {
+     "price": 2025,
+     "days": 200,
+     "gbPerDay": 2.5,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 3599,
+     "days": 365,
+     "gbPerDay": 2.5,
+     "unlimited5g": true
+    },
+    {
+     "price": 3999,
+     "days": 365,
+     "unlimited": true
+    },
+    {
+     "price": 10000,
+     "days": 1095,
+     "gbPerDay": 2.5,
+     "unlimited5g": true
+    }
+   ]
+  },
+  {
+   "id": "airtel",
+   "name": "Airtel",
+   "region": "As listed on airtel.in",
+   "plansUrl": "https://www.airtel.in/recharge-online",
+   "plans": [
+    {
+     "price": 185,
+     "days": 28,
+     "voiceOnly": true
+    },
+    {
+     "price": 199,
+     "days": 28,
+     "gbTotal": 2.0
+    },
+    {
+     "price": 203,
+     "days": 30,
+     "voiceOnly": true
+    },
+    {
+     "price": 206,
+     "days": 30,
+     "voiceOnly": true
+    },
+    {
+     "price": 219,
+     "days": 28,
+     "gbTotal": 3.0
+    },
+    {
+     "price": 299,
+     "days": 28,
+     "gbPerDay": 1.0
+    },
+    {
+     "price": 348,
+     "days": 28,
+     "gbPerDay": 2.0
+    },
+    {
+     "price": 349,
+     "days": 28,
+     "gbPerDay": 1.5,
+     "unlimited5g": true
+    },
+    {
+     "price": 355,
+     "days": 30,
+     "gbTotal": 25.0
+    },
+    {
+     "price": 379,
+     "days": 30,
+     "gbPerDay": 2.0,
+     "unlimited5g": true
+    },
+    {
+     "price": 399,
+     "days": 28,
+     "unlimited": true
+    },
+    {
+     "price": 429,
+     "days": 30,
+     "gbPerDay": 2.5,
+     "unlimited5g": true
+    },
+    {
+     "price": 449,
+     "days": 28,
+     "unlimited": true
+    },
+    {
+     "price": 469,
+     "days": 84,
+     "voiceOnly": true
+    },
+    {
+     "price": 489,
+     "days": 77,
+     "gbTotal": 6.0
+    },
+    {
+     "price": 548,
+     "days": 84,
+     "gbTotal": 7.0
+    },
+    {
+     "price": 589,
+     "days": 30,
+     "gbTotal": 50.0
+    },
+    {
+     "price": 598,
+     "days": 28,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "OTTs"
+     ]
+    },
+    {
+     "price": 609,
+     "days": 30,
+     "gbTotal": 60.0
+    },
+    {
+     "price": 838,
+     "days": 56,
+     "gbPerDay": 3.0,
+     "unlimited5g": true
+    },
+    {
+     "price": 899,
+     "days": 84,
+     "gbPerDay": 1.5
+    },
+    {
+     "price": 979,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true
+    },
+    {
+     "price": 1099,
+     "days": 84,
+     "unlimited": true
+    },
+    {
+     "price": 1199,
+     "days": 84,
+     "gbPerDay": 2.5,
+     "unlimited5g": true
+    },
+    {
+     "price": 1729,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "OTTs"
+     ]
+    },
+    {
+     "price": 1798,
+     "days": 84,
+     "gbPerDay": 3.0,
+     "unlimited5g": true
+    },
+    {
+     "price": 1849,
+     "days": 365,
+     "voiceOnly": true
+    },
+    {
+     "price": 2249,
+     "days": 365,
+     "gbTotal": 30.0
+    },
+    {
+     "price": 3599,
+     "days": 365,
+     "gbPerDay": 2.0,
+     "unlimited5g": true
+    },
+    {
+     "price": 3999,
+     "days": 365,
+     "unlimited": true
+    }
+   ]
+  },
+  {
+   "id": "vi",
+   "name": "Vi",
+   "region": "Maharashtra & Goa",
+   "plansUrl": "https://www.myvi.in/prepaid/best-prepaid-plans",
+   "plans": [
+    {
+     "price": 185,
+     "days": 28,
+     "voiceOnly": true
+    },
+    {
+     "price": 199,
+     "days": 28,
+     "gbTotal": 2.0
+    },
+    {
+     "price": 203,
+     "days": 30,
+     "voiceOnly": true
+    },
+    {
+     "price": 206,
+     "days": 30,
+     "voiceOnly": true
+    },
+    {
+     "price": 209,
+     "days": 28,
+     "gbTotal": 2.0,
+     "extras": [
+      "Callertunes"
+     ]
+    },
+    {
+     "price": 218,
+     "days": 30,
+     "gbTotal": 3.0
+    },
+    {
+     "price": 239,
+     "days": 28,
+     "gbTotal": 2.0,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 250,
+     "days": 28,
+     "gbTotal": 2.0,
+     "extras": [
+      "Spotify"
+     ]
+    },
+    {
+     "price": 299,
+     "days": 28,
+     "gbPerDay": 1.0
+    },
+    {
+     "price": 345,
+     "days": 30,
+     "gbTotal": 25.0
+    },
+    {
+     "price": 349,
+     "days": 28,
+     "gbPerDay": 1.5,
+     "unlimited5g": true
+    },
+    {
+     "price": 365,
+     "days": 28,
+     "gbPerDay": 2.0
+    },
+    {
+     "price": 369,
+     "days": 56,
+     "gbTotal": 4.0
+    },
+    {
+     "price": 379,
+     "days": 30,
+     "gbPerDay": 2.0,
+     "unlimited5g": true
+    },
+    {
+     "price": 398,
+     "days": 28,
+     "unlimited": true,
+     "extras": [
+      "SonyLIV + 18 OTTs"
+     ]
+    },
+    {
+     "price": 399,
+     "days": 28,
+     "unlimited": true,
+     "extras": [
+      "Spotify"
+     ]
+    },
+    {
+     "price": 408,
+     "days": 28,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "SonyLIV"
+     ]
+    },
+    {
+     "price": 435,
+     "days": 28,
+     "unlimited": true,
+     "extras": [
+      "JioHotstar, Spotify"
+     ]
+    },
+    {
+     "price": 449,
+     "days": 28,
+     "unlimited": true,
+     "extras": [
+      "JioHotstar + 19 OTTs"
+     ]
+    },
+    {
+     "price": 470,
+     "days": 84,
+     "voiceOnly": true
+    },
+    {
+     "price": 548,
+     "days": 84,
+     "gbTotal": 7.0
+    },
+    {
+     "price": 599,
+     "days": 56,
+     "gbPerDay": 1.5,
+     "unlimited5g": true
+    },
+    {
+     "price": 625,
+     "days": 60,
+     "gbTotal": 50.0
+    },
+    {
+     "price": 649,
+     "days": 56,
+     "gbPerDay": 2.0
+    },
+    {
+     "price": 650,
+     "days": 48,
+     "unlimited": true
+    },
+    {
+     "price": 696,
+     "days": 56,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "Prime Lite"
+     ]
+    },
+    {
+     "price": 739,
+     "days": 56,
+     "unlimited": true
+    },
+    {
+     "price": 795,
+     "days": 56,
+     "gbPerDay": 3.0,
+     "extras": [
+      "SonyLIV + 18 OTTs"
+     ]
+    },
+    {
+     "price": 799,
+     "days": 77,
+     "gbPerDay": 1.5,
+     "unlimited5g": true
+    },
+    {
+     "price": 899,
+     "days": 84,
+     "gbPerDay": 1.5
+    },
+    {
+     "price": 949,
+     "days": 72,
+     "unlimited": true
+    },
+    {
+     "price": 979,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "extras": [
+      "SonyLIV + 18 OTTs"
+     ]
+    },
+    {
+     "price": 994,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 996,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "Prime Lite"
+     ]
+    },
+    {
+     "price": 998,
+     "days": 84,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "SonyLIV"
+     ]
+    },
+    {
+     "price": 1099,
+     "days": 84,
+     "unlimited": true
+    },
+    {
+     "price": 1149,
+     "days": 180,
+     "gbTotal": 15.0
+    },
+    {
+     "price": 1198,
+     "days": 70,
+     "gbPerDay": 2.0,
+     "unlimited5g": true,
+     "extras": [
+      "Netflix"
+     ]
+    },
+    {
+     "price": 1599,
+     "days": 84,
+     "unlimited": true,
+     "extras": [
+      "Netflix"
+     ]
+    },
+    {
+     "price": 1749,
+     "days": 180,
+     "gbPerDay": 1.5,
+     "unlimited5g": true
+    },
+    {
+     "price": 1849,
+     "days": 365,
+     "voiceOnly": true
+    },
+    {
+     "price": 1879,
+     "days": 150,
+     "unlimited": true
+    },
+    {
+     "price": 2248,
+     "days": 180,
+     "unlimited": true
+    },
+    {
+     "price": 2249,
+     "days": 365,
+     "gbTotal": 30.0
+    },
+    {
+     "price": 2399,
+     "days": 180,
+     "gbPerDay": 1.5,
+     "unlimited5g": true,
+     "extras": [
+      "SonyLIV + 18 OTTs"
+     ]
+    },
+    {
+     "price": 3399,
+     "days": 290,
+     "unlimited": true
+    },
+    {
+     "price": 3599,
+     "days": 365,
+     "gbPerDay": 2.0,
+     "unlimited5g": true
+    },
+    {
+     "price": 3699,
+     "days": 365,
+     "gbPerDay": 2.0,
+     "extras": [
+      "JioHotstar"
+     ]
+    },
+    {
+     "price": 3799,
+     "days": 365,
+     "gbPerDay": 2.0,
+     "extras": [
+      "Prime Lite"
+     ]
+    },
+    {
+     "price": 3999,
+     "days": 365,
+     "unlimited": true
+    },
+    {
+     "price": 4999,
+     "days": 365,
+     "unlimited": true,
+     "extras": [
+      "Prime Lite + 20 OTTs"
+     ]
+    }
+   ]
+  }
+ ]
+}
