@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>Calco privacy policy</h1>
-<p class="muted">Effective 22 December 2026 (first published 31 October 2026)</p>
+<p class="muted">Effective 28 December 2026 (first published 31 October 2026)</p>
 <p>Calco (“the app”, package <code>com.makcell.calcopia</code>) is a calculator, unit and currency converter, and set of everyday tools. This policy explains what happens to your information when you use it.</p>
 <h2>Summary</h2>
 <p>Calco doesn't collect, store on a server, sell or share your personal information. It has no accounts of its own and no analytics or tracking. If you turn on Google Drive backup, your backup goes to your own Google Drive, never to us.</p>
@@ -25,7 +25,8 @@
 <ul>
   <li>Your calculation history, your notes and the values you enter into tools</li>
   <li>Items you delete from history or notes, kept in a Bin on your device for 30 days so you can restore them (you can empty the Bin at any time)</li>
-  <li>Favorite tools and app settings (theme, color, language, number format, gold alert choices)</li>
+  <li>Favorite tools and app settings (theme, color, language, number format, gold alert and live speed choices)</li>
+  <li>The results of your last 10 internet speed tests (you can clear them in the tool)</li>
   <li>Whether you bought Calco Pro, so it works offline</li>
   <li>The last downloaded currency exchange rates and gold, silver and platinum prices, so they still show offline</li>
   <li>If you connect Google Drive backup: the email address of the Google account you chose, shown on the Backup page, and when the last backup was made</li>
@@ -46,9 +47,11 @@
   <li>Public gold, silver and platinum prices from <a href="https://gold-api.com">gold-api.com</a>, for the Gold &amp; Silver Rates tool and the gold rate home-screen widget, if you add it.</li>
   <li>Gold alerts and the gold rate in the notification bar, only if you turn them on: Android then fetches the same public gold price and exchange rate in the background, about every 30 minutes (rate in the notification bar) or every hour (alerts only), even when Calco is closed. Turn them off at any time in Gold &amp; Silver Rates.</li>
   <li>The list of Jio, Airtel and Vi recharge plans from Calco's own website (mak-cell.github.io, hosted by GitHub), when you open Recharge Compare, at most every 12 hours.</li>
+  <li>The internet speed test, only when you tap Start: Calco downloads and uploads meaningless test data to and from <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>'s speed-test servers (speed.cloudflare.com) to measure your connection. Nothing about you is in that data. Cloudflare sees your IP address, as any website does. A test can use up to 350 MB on Wi-Fi and up to 140 MB on mobile data.</li>
   <li>Google Drive, only if you connect Google Drive backup (see Backups).</li>
   <li>Google Play, for update checks when you open the app or tap “Check for updates”, for its in-app rating card, which it may show after you have used the app for a while (your rating goes to Google Play, not to us), and for Calco Pro.</li>
 </ul>
+<p>The live internet speed in the notification bar makes no requests and uses no data: it reads your phone's own count of the data it sends and receives, once a second while the screen is on, and nothing about which apps or websites use it. The numbers are shown and not kept.</p>
 <p>The price and update requests contain no personal information. Like any web request, they reveal your device's IP address to the service, which handles it under its own terms and privacy policy.</p>
 <h2>Calco Pro purchases</h2>
 <p>Calco Pro (unlimited notes after the first five) is a one-time purchase made through Google Play. Google Play handles the payment and your payment details (card, UPI or other method); we never receive them. Calco only asks Google Play whether your Google account owns Calco Pro.</p>
@@ -57,8 +60,10 @@
 <h2>Permissions</h2>
 <ul>
   <li><strong>Internet</strong>, for the requests described above.</li>
-  <li><strong>Notifications</strong> (Android 13 and later), asked only when you turn on gold alerts or the gold rate in the notification bar.</li>
-  <li><strong>Run at startup</strong>, so gold alerts and the gold rate in the notification bar keep working after your phone restarts.</li>
+  <li><strong>Notifications</strong> (Android 13 and later), asked only when you turn on gold alerts, or the gold rate or live internet speed in the notification bar.</li>
+  <li><strong>Run at startup</strong>, so gold alerts, and the gold rate and live internet speed in the notification bar, keep working after your phone restarts.</li>
+  <li><strong>Network state</strong>, to use less data for a speed test on mobile data than on Wi-Fi.</li>
+  <li><strong>Foreground service</strong>, to keep the live internet speed updating while Calco is closed, only after you turn it on.</li>
   <li><strong>Google Play billing</strong>, for Calco Pro.</li>
 </ul>
 <p>Calco doesn't access your contacts, location or microphone, and doesn't read the accounts on your phone (for Google Drive backup, Google's own screen lets you choose an account). It doesn't use the camera itself, and opens no files except a photo or backup file you pick.</p>
