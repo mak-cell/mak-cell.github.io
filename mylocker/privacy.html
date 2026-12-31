@@ -16,9 +16,9 @@
 </head>
 <body>
 <h1>My Locker privacy policy</h1>
-<p class="muted">Effective 29 December 2026</p>
+<p class="muted">Effective 31 December 2026</p>
 
-<p>My Locker (“the app”, package <code>com.makcell.mylocker</code>) is made by MakCell. It stores your passwords, bank accounts, cards, loans, vehicles, policies, device logins, IDs and notes, and photos and PDFs of your documents. This policy explains what happens to that information.</p>
+<p>My Locker (“the app”, package <code>com.makcell.mylocker</code>) is made by MakCell. It stores your passwords, bank accounts, cards, loans, vehicles, policies, properties, device logins, IDs and notes, and photos and PDFs of your documents. This policy explains what happens to that information.</p>
 
 <h2>Summary</h2>
 <p>Everything you save is encrypted on your phone. We can't see it, and we don't collect, sell or share your personal information. The app has no ads, analytics or tracking, and no account with us.</p>
@@ -29,6 +29,8 @@
   <li>We never receive your master password or recovery key. If you lose both, nobody can recover your records, including us.</li>
   <li>Photos and PDFs you add to a record, such as an ID, passbook, RC, policy or loan papers, are encrypted the same way, each in its own file in the app's private storage.</li>
   <li>Fingerprint checks are done by Android. The app never sees your fingerprint.</li>
+  <li><strong>Your country:</strong> when you choose your country, the app reads the country of your SIM card, or of the network you are on, to suggest one. The country you choose is kept on your phone, and nothing about it is sent anywhere.</li>
+  <li><strong>Who has my ID?</strong> When you share or save a marked copy or a document pack, the app writes down who it is for, what for and the date, inside your encrypted locker. The app can't tell what happens to a copy after that.</li>
   <li>Text you copy from the app goes to your phone's clipboard, and the app clears it after a short time that you can change in Settings.</li>
 </ul>
 
@@ -37,11 +39,22 @@
   <li><strong>Scanning:</strong> if you scan a bank card, vehicle registration or driving licence, the app uses the camera to read the text on it. This happens on your phone. That picture is not saved or sent anywhere, and the details go only into the record you are editing.</li>
   <li><strong>QR codes:</strong> if you scan a website's QR code to set up login codes, the camera reads it on your phone in the same way. The key in it is kept, encrypted, with that login.</li>
   <li><strong>Files you share to My Locker:</strong> if you share a photo or PDF to My Locker from another app, it waits in the phone's memory until you unlock the app and choose a record. If you don't, it is forgotten. The other app keeps its own copy.</li>
-  <li><strong>Hiding an Aadhaar number:</strong> to black it out in a copy, the app reads the text and QR codes in that photo or PDF on your phone. Nothing is sent anywhere.</li>
+  <li><strong>Hiding an ID number:</strong> to black out an Aadhaar number, a US Social Security number or a Canadian Social Insurance Number in a copy, the app reads the text and QR codes in that photo or PDF on your phone. Nothing is sent anywhere.</li>
   <li><strong>Document photos and PDFs:</strong> if you take a photo, or pick a photo or PDF, the app encrypts it and keeps it with that record. It isn't sent anywhere, except inside backups you choose to make.</li>
   <li>Android's photo picker and file picker give the app only the photo or PDF you pick. The app doesn't ask to read your other photos or files.</li>
   <li><strong>Share</strong> and <strong>Save to phone</strong> hand a photo or PDF, unencrypted, to the app or place you pick, only when you tap them.</li>
 </ul>
+
+<h2>Checking for leaked passwords</h2>
+<p>This comes with My Locker Plus and runs only when you tap <strong>Look for leaks</strong> in Password check. It is the only part of the app, besides Google Drive backup, that sends anything over the internet, and it never sends a password.</p>
+<ul>
+  <li>The app turns each saved password into a scrambled code (SHA-1) on your phone, and sends the first 5 of its 40 characters to <a href="https://haveibeenpwned.com/Passwords">Have I Been Pwned</a>, a free list of leaked passwords. Many different passwords share the same 5 characters, so they don't show which one is yours.</li>
+  <li>The list answers with every leaked code that starts that way, and the app looks for yours among them on your phone. Nobody else learns the result. It is kept inside your encrypted locker.</li>
+  <li>No name, username, website or account goes with the question. As with any website, Have I Been Pwned can see the internet address it came from. It has its own <a href="https://haveibeenpwned.com/Privacy">privacy policy</a>.</li>
+</ul>
+
+<h2>Family file</h2>
+<p>The family file is a PDF you make on your phone, locked with a password you choose. It lists the banks, policies, loans and properties you pick, without passwords, PINs or whole account numbers. It goes only where you share or save it. We can't open it, or find its password if you forget it.</p>
 
 <h2>Filling passwords into other apps</h2>
 <p>This comes with My Locker Plus and is off until you turn it on. While it is on, Android shows the app the sign-in screens of other apps, and of browsers that allow it: the boxes on the screen, the app's name and the website's address. The app uses this only on your phone, to find the username and password boxes and offer your logins. It does not save or send what is on the screen.</p>
@@ -63,14 +76,14 @@
 <p>My Locker's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
 <h2>Sharing</h2>
-<p>The app shares something only when you ask it to. For example, <strong>Share account details</strong> hands an account holder's name, account number and IFSC code to the app you pick.</p>
+<p>The app shares something only when you ask it to. For example, <strong>Share account details</strong> hands an account holder's name, account number and bank codes to the app you pick.</p>
 
 <h2>Purchases</h2>
 <p>My Locker Plus is bought through Google Play, which handles the payment under its own <a href="https://policies.google.com/privacy">privacy policy</a>. We never see your card or UPI details. The app asks Google Play on your phone which Plus you have, and keeps the answer on your phone.</p>
 
 <h2>Permissions</h2>
 <ul>
-  <li><strong>Internet:</strong> for Google Drive backup. <strong>Check for updates</strong> asks Google Play on your phone.</li>
+  <li><strong>Internet:</strong> for Google Drive backup and the leaked password check, when you use them. <strong>Check for updates</strong> asks Google Play on your phone.</li>
   <li><strong>Network state:</strong> to tell Wi-Fi from mobile data, so a backup with many photos can wait for Wi-Fi.</li>
   <li><strong>Camera:</strong> only while you take a photo of a document, or scan a card or QR code.</li>
   <li><strong>Fingerprint:</strong> to unlock the app, if you turn it on.</li>
