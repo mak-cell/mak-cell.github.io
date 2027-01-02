@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Money: Split, Khata &amp; Budget – Expense Tracker, Udhar Khata &amp; Bill Splitter</title>
-  <meta name="description" content="Money is a private money manager for India: track expenses automatically from bank SMS, keep an udhar khata, split bills with friends and groups, plan budgets, and get credit card bill and EMI reminders. No sign-up.">
-  <meta name="keywords" content="money manager, expense tracker, udhar khata, split bills, budget planner, hisaab kitaab, SMS expense tracker, credit card bill reminder, EMI tracker, personal finance app India">
+  <meta name="description" content="Money is a private money manager for India: track expenses automatically from payment notifications, keep an udhar khata, split bills with friends and groups, plan budgets, and get credit card bill and EMI reminders. No sign-up.">
+  <meta name="keywords" content="money manager, expense tracker, udhar khata, split bills, budget planner, hisaab kitaab, automatic expense tracker, credit card bill reminder, EMI tracker, personal finance app India">
   <link rel="canonical" href="https://mak-cell.github.io/ai-budget-manager/">
   <meta name="theme-color" content="#0e2a5c">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Money: Split, Khata &amp; Budget">
   <meta property="og:title" content="Money: Split, Khata &amp; Budget – all your money in one private app">
-  <meta property="og:description" content="Expenses from SMS, udhar khata, group bill splitting, budgets, credit cards and EMIs. Your records stay on your phone.">
+  <meta property="og:description" content="Expenses from payment notifications, udhar khata, group bill splitting, budgets, credit cards and EMIs. Your records stay on your phone.">
   <meta property="og:url" content="https://mak-cell.github.io/ai-budget-manager/">
   <meta property="og:image" content="https://mak-cell.github.io/ai-budget-manager/assets/og-image.png">
   <meta property="og:image:width" content="1024">
@@ -34,7 +34,7 @@
     "alternateName": "Money",
     "operatingSystem": "Android",
     "applicationCategory": "FinanceApplication",
-    "description": "Private money manager: expenses from bank SMS, udhar khata, group bill splitting, budgets, credit card bill and EMI reminders. No sign-up; records stay on the phone.",
+    "description": "Private money manager: expenses from payment notifications, udhar khata, group bill splitting, budgets, credit card bill and EMI reminders. No sign-up; records stay on the phone.",
     "url": "https://mak-cell.github.io/ai-budget-manager/",
     "image": "https://mak-cell.github.io/ai-budget-manager/assets/icon-192.png",
     "screenshot": "https://mak-cell.github.io/ai-budget-manager/assets/01_1_trans.webp",
@@ -50,8 +50,8 @@
     "mainEntity": [
       { "@type": "Question", "name": "Is Money free?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every feature is free with a few small ads. Premium (₹365 a year through Google Play) removes all ads." } },
-      { "@type": "Question", "name": "Does Money upload my SMS or bank data?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Messages are read and parsed on your phone only when you turn detection on. Your transactions and khata are stored on the phone and never uploaded. Groups stay on the phone too unless you choose to share one with friends; only that group is synced. There is no account or sign-up." } },
+      { "@type": "Question", "name": "Does Money read my SMS or upload my bank data?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Money has no SMS permission. Payment notifications are read on your phone, and only when you turn detection on. Your transactions and khata are stored on the phone and never uploaded. Groups stay on the phone too unless you choose to share one with friends; only that group is synced. There is no account or sign-up." } },
       { "@type": "Question", "name": "Can I keep an udhar khata in Money?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. Baki Khata records money you lent or borrowed per person, with running balances, and any expense can be tagged as udhar in one tap." } },
       { "@type": "Question", "name": "How does bill splitting work?",
@@ -79,9 +79,9 @@
       <div class="wrap">
         <div>
           <h1>Money: Split, Khata &amp; Budget</h1>
-          <p class="lead">One private app for all your money: an expense tracker that reads bank SMS, an udhar khata, a bill splitter for friends and trips, budgets, and credit card reminders.</p>
+          <p class="lead">One private app for all your money: an expense tracker that picks up payment notifications, an udhar khata, a bill splitter for friends and trips, budgets, and credit card reminders.</p>
           <ul class="chips" aria-label="Features">
-            <li>SMS auto-detect</li>
+            <li>Auto-detect payments</li>
             <li>Udhar khata</li>
             <li>Group splits</li>
             <li>Budgets &amp; goals</li>
@@ -102,15 +102,27 @@
 
         <div class="feature">
           <div>
-            <h3>Expenses tracked from bank &amp; UPI SMS</h3>
-            <p>Turn on detection and payments from your bank, card and UPI messages appear for review. You approve each one, and the app learns your accounts and categories.</p>
+            <h3>Payments find you</h3>
+            <p>Turn on detection and payments from your bank, card and UPI notifications appear for review. You approve each one, and the app learns your accounts and categories.</p>
             <ul>
               <li>Finds the account from the card or account number</li>
               <li>Recognises self-transfers, card bill payments and refunds</li>
-              <li>Flags duplicates and links messages to entries you typed</li>
+              <li>Removes sure duplicates and links alerts to entries you typed</li>
             </ul>
           </div>
-          <img class="shot" src="assets/02_11_detected.webp" width="540" height="960" loading="lazy" alt="Detected transactions from SMS waiting for review">
+          <img class="shot" src="assets/02_11_detected.webp" width="540" height="960" loading="lazy" alt="Detected payments from notifications waiting for review">
+        </div>
+
+        <div class="feature">
+          <div>
+            <h3>One question: what was this?</h3>
+            <p>Every payment is filed in two taps: my spend, a friend borrowed, a split, an investment or a self transfer. One payment can be several of these at once.</p>
+            <ul>
+              <li>Udhar, groups and investments update by themselves</li>
+              <li>A friend's spend on your credit card goes to their khata</li>
+            </ul>
+          </div>
+          <img class="shot" src="assets/10_11b_what.webp" width="540" height="960" loading="lazy" alt="Choosing whether a payment was your spend, a friend's, a split or an investment">
         </div>
 
         <div class="feature">
@@ -139,14 +151,26 @@
 
         <div class="feature">
           <div>
-            <h3>Budgets, insights and forecasts</h3>
-            <p>See next month's likely spend learned from your own history, what changed this month, and money that went to or came from other people.</p>
+            <h3>See where it all goes</h3>
+            <p>Money flow shows what came in, where it went and what is left. See next month's likely spend learned from your own history, what changed this month, and money that went to or came from other people.</p>
             <ul>
               <li>Budgets suggested from what you really spend</li>
               <li>Savings goals with target dates</li>
             </ul>
           </div>
-          <img class="shot" src="assets/05_2a_insights.webp" width="540" height="960" loading="lazy" alt="Insights screen with next month's forecast and money with others">
+          <img class="shot" src="assets/11_2_stats.webp" width="540" height="960" loading="lazy" alt="Money flow screen showing income, spending and what is left this month">
+        </div>
+
+        <div class="feature">
+          <div>
+            <h3>Plan trips, weddings and festivals</h3>
+            <p>Give an event its own budget, list what you need, and watch what is left as payments come in.</p>
+            <ul>
+              <li>Track each item: tickets, hotel, food and more</li>
+              <li>See how much you can spend per day</li>
+            </ul>
+          </div>
+          <img class="shot" src="assets/12_16_event.webp" width="540" height="960" loading="lazy" alt="Goa trip budget with planned items and the amount left">
         </div>
 
         <div class="feature">
@@ -168,10 +192,10 @@
     <section id="privacy" class="privacy">
       <div class="wrap">
         <h2>Private by design</h2>
-        <p class="sub">A finance app should not need your data. Money has no server and no sign-up.</p>
+        <p class="sub">A finance app should not need your data. There is no sign-up, and only groups you share with friends are synced.</p>
         <div class="grid">
-          <div class="card"><h3>Stays on your phone</h3><p>Transactions, khata, groups and messages are stored in the app's private storage and never uploaded.</p></div>
-          <div class="card"><h3>SMS read on the device</h3><p>Only when you turn it on, only bank and business senders, and every item waits for your approval.</p></div>
+          <div class="card"><h3>Stays on your phone</h3><p>Transactions, khata, personal groups and detected payments are stored in the app's private storage and never uploaded.</p></div>
+          <div class="card"><h3>No SMS permission</h3><p>Payment notifications are read on the phone, only when you turn it on, and you approve what is added.</p></div>
           <div class="card"><h3>Honest about ads</h3><p>The free version loads non-personalised ads when online. Premium has no ads at all. <a href="privacy.html" style="color:#fff">Read the privacy policy</a>.</p></div>
         </div>
       </div>
@@ -181,7 +205,7 @@
       <div class="wrap">
         <h2>Questions</h2>
         <details><summary>Is Money free?</summary><p>Yes. Every feature is free with a few small ads. Premium (₹365 a year through Google Play) removes all ads.</p></details>
-        <details><summary>Does Money upload my SMS or bank data?</summary><p>No. Messages are read and parsed on your phone only when you turn detection on. Your records are stored on the phone and never uploaded. Only a group you choose to share with friends is synced, and only with the people in it. There is no account or sign-up.</p></details>
+        <details><summary>Does Money read my SMS or upload my bank data?</summary><p>No. Money has no SMS permission. Payment notifications are read on your phone, and only when you turn detection on. Your records are stored on the phone and never uploaded. Only a group you choose to share with friends is synced, and only with the people in it. There is no account or sign-up.</p></details>
         <details><summary>Can I keep an udhar khata?</summary><p>Yes. Baki Khata records money you lent or borrowed per person, with running balances, and any expense can be tagged as udhar in one tap.</p></details>
         <details><summary>How does bill splitting work?</summary><p>Tag an expense as Split with a group or with friends. Only your share counts as your expense; the rest shows as money others owe you.</p></details>
         <details><summary>Can I move my data from another money app?</summary><p>Yes. Export your old app's data to Excel (.xlsx) and import it, or only compare it with what you have in Money.</p></details>
